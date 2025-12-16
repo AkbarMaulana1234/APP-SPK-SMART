@@ -1,0 +1,21 @@
+{
+  "name": "appcli-spk-smart",
+  "version": "1.0.0",
+  "description": "ini adalah program aplikasi yang di buat untuk memenuhi tugas dari Mata kuliah Sistem pedukung keputusan",
+  "license": "ISC",
+  "author": "Akbar Maulana",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "csv-parser": "^3.2.0",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1"
+  }
+}

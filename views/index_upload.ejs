@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART DSS - Upload Data</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .error {
+            color: red;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Gaya baru untuk tabel contoh */
+        .example-table {
+            border: 1px solid #ddd;
+            width: 100%;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+
+        .example-table th,
+        .example-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .example-table th {
+            background-color: #f0f0f0;
+        }
+
+        .note {
+            font-size: 0.9em;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Sistem Pendukung Keputusan (SMART)</h1>
+        <h2>Langkah 1: Unggah Data Alternatif</h2>
+
+        <% if (error) { %>
+            <p class="error">⚠️ **Gagal:** <%= error %>
+            </p>
+            <% } %>
+
+                <form action="/kriteria-input" method="POST" enctype="multipart/form-data">
+                    <p>Unggah file CSV (Gunakan **titik koma `;`** sebagai pemisah kolom):</p>
+
+                    <p class="note">Contoh format file yang benar (minimal 3 baris data):</p>
+                    <table class="example-table">
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Kriteria I</th>
+                                <th>Kriteria II</th>
+                                <th>Kriteria III</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Nama 1</td>
+                                <td>30</td>
+                                <td>15</td>
+                                <td>8</td>
+                            </tr>
+                            <tr>
+                                <td>Nama 2</td>
+                                <td>25</td>
+                                <td>12</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td>Nama 3</td>
+                                <td>35</td>
+                                <td>18</td>
+                                <td>6</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <input type="file" name="csvFile" accept=".csv" required style="margin-bottom: 20px;">
+                    <button type="submit">Proses Data & Input Bobot</button>
+                </form>
+    </div>
+</body>
+
+</html>
